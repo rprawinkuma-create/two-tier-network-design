@@ -1,0 +1,10 @@
+# Never commit secrets or state
+.env
+*.env
+*.pem
+*.key
+secrets.*
+*.tfvars
+.terraform/
+*.tfstate
+*.tfstate.*

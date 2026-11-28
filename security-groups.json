@@ -1,0 +1,17 @@
+{
+  "sg-alb": {
+    "inbound":  [ { "protocol": "tcp", "port": 443,  "source": "0.0.0.0/0" } ],
+    "outbound": [ { "protocol": "tcp", "port": 8080, "destination": "sg-app" } ]
+  },
+  "sg-app": {
+    "inbound":  [ { "protocol": "tcp", "port": 8080, "source": "sg-alb" } ],
+    "outbound": [
+      { "protocol": "tcp", "port": 5432, "destination": "sg-db" },
+      { "protocol": "tcp", "port": 443,  "destination": "0.0.0.0/0", "note": "AWS APIs via NAT" }
+    ]
+  },
+  "sg-db": {
+    "inbound":  [ { "protocol": "tcp", "port": 5432, "source": "sg-app" } ],
+    "outbound": []
+  }
+}
